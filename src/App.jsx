@@ -21,32 +21,56 @@ function MainApp() {
   const [qrBadgeRoom, setQrBadgeRoom] = useState(null);
   const [scheduleModalRoom, setScheduleModalRoom] = useState(null);
 
-  // 1. Detect Direct Room URL (e.g. /room/ENG-101)
+  // 1. Detect Direct Room URL (e.g. /room/ENG-101, /VacantSense/room/ENG-101, #/room/ENG-101, or ?room=ENG-101)
   useEffect(() => {
     const handleLocation = () => {
       const path = window.location.pathname;
-      if (path.startsWith('/room/')) {
-        const id = path.replace('/room/', '').trim();
+      const hash = window.location.hash;
+      const searchParams = new URLSearchParams(window.location.search);
+
+      // Check query param (?room=ENG-101)
+      if (searchParams.get('room')) {
+        setDirectRoomId(searchParams.get('room'));
+        return;
+      }
+
+      // Check hash routing (#/room/ENG-101 or #room=ENG-101)
+      if (hash.includes('/room/')) {
+        const id = hash.split('/room/')[1].split('?')[0].split('&')[0];
         if (id) {
           setDirectRoomId(decodeURIComponent(id));
+          return;
         }
-      } else {
-        setDirectRoomId(null);
       }
+
+      // Check path routing (/room/ENG-101 or /VacantSense/room/ENG-101)
+      if (path.includes('/room/')) {
+        const id = path.split('/room/')[1].split('?')[0].split('#')[0];
+        if (id) {
+          setDirectRoomId(decodeURIComponent(id));
+          return;
+        }
+      }
+
+      setDirectRoomId(null);
     };
 
     handleLocation();
     window.addEventListener('popstate', handleLocation);
-    return () => window.removeEventListener('popstate', handleLocation);
+    window.addEventListener('hashchange', handleLocation);
+    return () => {
+      window.removeEventListener('popstate', handleLocation);
+      window.removeEventListener('hashchange', handleLocation);
+    };
   }, []);
 
   const navigateToRoom = (roomId) => {
-    window.history.pushState({}, '', `/room/${roomId}`);
+    window.location.hash = `/room/${roomId}`;
     setDirectRoomId(roomId);
   };
 
   const navigateToHome = () => {
-    window.history.pushState({}, '', '/');
+    window.location.hash = '';
     setDirectRoomId(null);
   };
 

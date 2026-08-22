@@ -1,0 +1,63 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Application
+        run: npm run build
+        env:
+          VITE_FIREBASE_API_KEY: "AIzaSyBcB1XnYyREio7obOilCfPjteylP3_4t-k"
+          VITE_FIREBASE_AUTH_DOMAIN: "room-61639.firebaseapp.com"
+          VITE_FIREBASE_PROJECT_ID: "room-61639"
+          VITE_FIREBASE_STORAGE_BUCKET: "room-61639.firebasestorage.app"
+          VITE_FIREBASE_MESSAGING_SENDER_ID: "616481951672"
+          VITE_FIREBASE_APP_ID: "1:616481951672:web:544ae1141bb65d1516094d"
+          VITE_FIREBASE_MEASUREMENT_ID: "G-JET14HL7V5"
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

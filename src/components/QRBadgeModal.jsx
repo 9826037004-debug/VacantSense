@@ -7,9 +7,14 @@ export function QRBadgeModal({ room, isOpen, onClose }) {
   const [copied, setCopied] = useState(false);
   const badgeRef = useRef(null);
 
-  const directUrl = typeof window !== 'undefined' 
-    ? `${window.location.origin}/room/${room?.roomId}`
-    : `https://vacantsense.web.app/room/${room?.roomId}`;
+  const getDirectUrl = () => {
+    if (typeof window === 'undefined') return `https://vacantsense.web.app/#/room/${room?.roomId}`;
+    const base = window.location.href.split('#')[0].split('?')[0];
+    const cleanBase = base.endsWith('/') ? base : `${base}/`;
+    return `${cleanBase}#/room/${room?.roomId}`;
+  };
+
+  const directUrl = getDirectUrl();
 
   useEffect(() => {
     if (!room || !isOpen) return;
