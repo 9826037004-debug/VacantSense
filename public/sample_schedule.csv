@@ -1,0 +1,16 @@
+roomId,dayOfWeek,startTime,endTime,bookedBy
+ENG-101,Mon,09:00,10:30,CS101 Intro to Computing
+ENG-101,Mon,11:00,12:30,CS302 Distributed Systems
+ENG-101,Mon,14:00,16:00,Robotics Workshop
+ENG-102,Mon,09:00,12:00,CS204 Database Lab
+ENG-102,Mon,13:30,15:30,AI Systems Practicum
+ENG-201,Mon,08:30,10:00,MATH201 Linear Algebra
+ENG-201,Mon,10:15,11:45,EE101 Circuit Analysis
+ENG-201,Mon,13:00,14:30,CS301 Algorithm Design
+ENG-202,Mon,10:00,12:00,NET301 Computer Networks Lab
+SCI-101,Mon,09:00,10:30,CHEM101 Organic Chemistry
+SCI-101,Mon,11:00,12:30,BIO201 Cell Biology
+SCI-102,Mon,10:00,12:00,STAT202 Probability & Stats
+LIB-G01,Mon,10:00,12:00,Open Group Discussion
+LIB-101,Mon,09:00,11:00,VR/AR Dev Cohort
+MGMT-101,Mon,09:30,11:00,MGT201 Organizational Behavior

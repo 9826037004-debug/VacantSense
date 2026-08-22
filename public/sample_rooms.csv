@@ -1,0 +1,13 @@
+roomId,name,building,floor,capacity,type
+ENG-101,Turing Auditorium,Engineering Block,1,120,seminar hall
+ENG-102,Ada Lovelace Lab,Engineering Block,1,45,lab
+ENG-201,Von Neumann Hall,Engineering Block,2,60,classroom
+ENG-202,Shannon Network Lab,Engineering Block,2,40,lab
+SCI-101,Curie Lecture Hall,Science Complex,1,90,classroom
+SCI-102,Ramanujan Math Lab,Science Complex,1,35,lab
+SCI-201,Einstein Seminar Hall,Science Complex,2,150,seminar hall
+SCI-202,Bose Physics Lab,Science Complex,2,50,lab
+LIB-G01,Quiet Study Pod A,Central Library,0,25,classroom
+LIB-G02,Collaborative Space 1,Central Library,0,30,classroom
+LIB-101,Digital Innovation Hub,Central Library,1,40,lab
+MGMT-101,Drucker Case Room,Management Block,1,75,classroom

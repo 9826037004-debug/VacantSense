@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      // In hackathon / production: either a custom claim 'admin == true' or an admin flag
+      return isAuthenticated() && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == "admin@vacantsense.campus" ||
+        request.auth.uid == "admin-demo-id"
+      );
+    }
+
+    // 1. Rooms Collection (Read by everyone, written by Admin only)
+    match /rooms/{roomId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 2. Room Status Collection (Live crowd reports)
+    // Anonymous users can update status if valid data shape
+    match /roomStatus/{roomId} {
+      allow read: if true;
+      allow create, update: if isAuthenticated() && 
+        request.resource.data.status in ['empty', 'occupied', 'unknown'] &&
+        request.resource.data.roomId == roomId;
+      allow delete: if isAdmin();
+    }
+
+    // 3. Schedule Collection & subcollections (Official timetable)
+    // Read by everyone, written only by Admin/CSV seeder
+    match /schedule/{roomId} {
+      allow read: if true;
+      allow write: if isAdmin();
+
+      match /slots/{slotId} {
+        allow read: if true;
+        allow write: if isAdmin();
+      }
+    }
+
+    // 4. Usage Logs Collection (Append-only for analytics, no personal identifiers)
+    match /usageLogs/{logId} {
+      allow read: if true;
+      allow create: if isAuthenticated() &&
+        request.resource.data.status in ['empty', 'occupied', 'unknown'] &&
+        request.resource.data.roomId is string;
+      allow update, delete: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,27 @@
+roomId,dayOfWeek,startTime,endTime,bookedBy
+ENG-101,Mon,09:00,10:30,CS101 Intro to Computing
+ENG-101,Mon,11:00,12:30,CS302 Distributed Systems
+ENG-101,Mon,14:00,16:00,Robotics Workshop
+ENG-102,Mon,09:00,12:00,CS204 Database Lab
+ENG-102,Mon,13:30,15:30,AI Systems Practicum
+ENG-201,Mon,08:30,10:00,MATH201 Linear Algebra
+ENG-201,Mon,10:15,11:45,EE101 Circuit Analysis
+ENG-201,Mon,13:00,14:30,CS301 Algorithm Design
+ENG-202,Mon,10:00,12:00,NET301 Computer Networks Lab
+ENG-202,Mon,14:00,17:00,CYBER401 Security Lab
+SCI-101,Mon,09:00,10:30,CHEM101 Organic Chemistry
+SCI-101,Mon,11:00,12:30,BIO201 Cell Biology
+SCI-101,Mon,15:00,16:30,ENV101 Ecology Studies
+SCI-102,Mon,10:00,12:00,STAT202 Probability & Stats
+SCI-102,Mon,14:00,16:00,MATH305 Numerical Analysis
+SCI-201,Mon,11:00,13:00,Department Colloquium
+SCI-201,Mon,14:30,16:30,Graduate Research Seminar
+SCI-202,Mon,09:00,12:00,PHYS102 Mechanics Lab
+SCI-202,Mon,13:30,16:30,PHYS202 Quantum Lab
+LIB-G01,Mon,10:00,12:00,Open Group Discussion
+LIB-G02,Mon,13:00,15:00,Hackathon Team Brainstorm
+LIB-101,Mon,09:00,11:00,VR/AR Dev Cohort
+LIB-101,Mon,14:00,17:00,Campus AI Hack Lab
+MGMT-101,Mon,09:30,11:00,MGT201 Organizational Behavior
+MGMT-101,Mon,11:30,13:00,FIN301 Financial Modeling
+MGMT-101,Mon,14:30,16:00,MKT101 Principles of Marketing
