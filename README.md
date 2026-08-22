@@ -1,6 +1,10 @@
 # 🚀 VacantSense — Real-Time Campus Room Availability
 
 > **Hackathon Submission**: A crowd-verified real-time availability layer for campus spaces, eliminating "phantom bookings" and helping students find study spaces instantly.
+>
+> 🌐 **Live Demo Domain (GitHub Pages)**: [https://9826037004-debug.github.io/VacantSense/](https://9826037004-debug.github.io/VacantSense/)
+> 📂 **GitHub Repository**: [https://github.com/9826037004-debug/VacantSense](https://github.com/9826037004-debug/VacantSense)
+> 🔥 **Firebase Project**: `room-61639`
 
 ---
 
